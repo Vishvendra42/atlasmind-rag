@@ -15,7 +15,7 @@ RESULTS_DIR = (
     / "results"
 )
 
-APP_NAME = "NexusAI"
+APP_NAME = "AtlasMind"
 
 APP_DESCRIPTION = (
     "Agentic Retrieval Augmented Generation Platform"

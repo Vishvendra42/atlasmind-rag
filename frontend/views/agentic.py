@@ -25,7 +25,7 @@ def render():
     st.title("🤖 Agentic RAG")
 
     st.write(
-        "Ask NexusAI questions using internal documents "
+        "Ask AtlasMind questions using internal documents "
         "and external web research."
     )
 
@@ -62,7 +62,7 @@ def render():
                 release_qdrant_lock()
 
             with st.spinner(
-                "NexusAI is researching your question..."
+                "AtlasMind is researching your question..."
             ):
 
                 result = subprocess.run(

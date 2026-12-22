@@ -1,14 +1,16 @@
-# NexusAI — Enterprise Agentic RAG & Multi-Tool Knowledge Platform
+# AtlasMind — Enterprise Agentic RAG & Multi-Tool Knowledge Platform
+
+> Portfolio adaptation of [NexusAI by tarunyadav13](https://github.com/tarunyadav13/NexusAI). This fork changes the display name to AtlasMind while preserving the original architecture and implementation. The Python package and Docker service remain named `nexusai` for compatibility. Existing screenshots show the original branding.
 
 An end-to-end **Enterprise Agentic Retrieval-Augmented Generation (RAG)** platform combining hybrid retrieval, semantic search, BM25 keyword search, cross-encoder reranking, multi-source document ingestion, live web search, enterprise database querying, and Model Context Protocol (MCP) integrations.
 
-NexusAI intelligently routes queries across three knowledge sources:
+AtlasMind intelligently routes queries across three knowledge sources:
 
 - **Enterprise Database:** Structured organizational data stored in PostgreSQL (AdventureWorks).
 - **Internal Knowledge Base:** Unstructured documents indexed in Qdrant using hybrid retrieval.
 - **External Web:** Real-time web research powered by Tavily.
 
-Built with **LangGraph, Google Gemini, Qdrant, PostgreSQL, and FastMCP**, NexusAI provides context-grounded answers with source citations, database execution traces, and a networked MCP architecture.
+Built with **LangGraph, Google Gemini, Qdrant, PostgreSQL, and FastMCP**, AtlasMind provides context-grounded answers with source citations, database execution traces, and a networked MCP architecture.
 
 ---
 
@@ -40,7 +42,7 @@ Built with **LangGraph, Google Gemini, Qdrant, PostgreSQL, and FastMCP**, NexusA
 
 ### 4. Enterprise PostgreSQL & Safe Text-to-SQL
 
-NexusAI integrates a PostgreSQL 16 enterprise database powered by the **AdventureWorks dataset**.
+AtlasMind integrates a PostgreSQL 16 enterprise database powered by the **AdventureWorks dataset**.
 
 Key capabilities:
 
@@ -65,7 +67,7 @@ Key capabilities:
 
 ### 5. Three-Way Agentic Routing (LangGraph)
 
-NexusAI uses a LangGraph-based state machine to intelligently determine the most appropriate knowledge source for each query.
+AtlasMind uses a LangGraph-based state machine to intelligently determine the most appropriate knowledge source for each query.
 
 The agent dynamically routes queries across:
 
@@ -84,7 +86,7 @@ Additional capabilities:
 
 ### 6. Networked MCP Server & Client (Streamable HTTP)
 
-NexusAI exposes its capabilities through a dedicated **Model Context Protocol (MCP) server**.
+AtlasMind exposes its capabilities through a dedicated **Model Context Protocol (MCP) server**.
 
 The MCP server runs as an independent containerized microservice and communicates with the LangGraph agent through Streamable HTTP.
 
@@ -116,11 +118,11 @@ The MCP server runs as an independent containerized microservice and communicate
 |---|---|
 | `org://database/schema` | Provides the PostgreSQL enterprise database schema catalog. |
 
-This architecture separates tool execution from the main application, allowing NexusAI capabilities to be consumed by compatible MCP clients.
+This architecture separates tool execution from the main application, allowing AtlasMind capabilities to be consumed by compatible MCP clients.
 
 ### 7. Evaluation and Observability
 
-NexusAI includes dedicated evaluation and benchmarking pipelines.
+AtlasMind includes dedicated evaluation and benchmarking pipelines.
 
 **Retrieval Evaluation:**
 
@@ -160,7 +162,7 @@ A multi-page Streamlit workspace providing:
 
 ## Architecture
 
-The following diagram illustrates the end-to-end NexusAI architecture, including document ingestion, hybrid retrieval, agentic routing, networked MCP integration, and enterprise PostgreSQL connectivity.
+The following diagram illustrates the end-to-end AtlasMind architecture, including document ingestion, hybrid retrieval, agentic routing, networked MCP integration, and enterprise PostgreSQL connectivity.
 
 ```text
                          USER
@@ -245,7 +247,7 @@ The following diagram illustrates the end-to-end NexusAI architecture, including
 ## Project Structure
 
 ```text
-NexusAI/
+atlasmind-rag/
 │
 ├── db/
 │   ├── Dockerfile
@@ -305,51 +307,51 @@ NexusAI/
 
 Ask questions about indexed documents using Retrieval-Augmented Generation (RAG), with evidence-based answers and citations.
 
-![NexusAI Internal Chat](screenshots/01-chat-internal-rag.png)
+![AtlasMind Internal Chat](screenshots/01-chat-internal-rag.png)
 
 ### 2. Knowledge Base & URL Ingestion
 
 Upload PDF, TXT, and DOCX documents or ingest webpages directly into the knowledge base.
 
-![NexusAI Knowledge Base](screenshots/02-knowledge-base-url-ingestion.png)
+![AtlasMind Knowledge Base](screenshots/02-knowledge-base-url-ingestion.png)
 
 ### 3. Webpage-Based Question Answering
 
 Retrieve and use indexed webpage content to generate answers with source citations.
 
-![NexusAI Webpage Chat](screenshots/03-chat-webpage-answer.png)
+![AtlasMind Webpage Chat](screenshots/03-chat-webpage-answer.png)
 
 ### 4. Agentic RAG Research
 
 Use an agentic workflow to determine whether a query requires internal retrieval or external web research.
 
-![NexusAI Agentic RAG](screenshots/04-agentic-rag-research.png)
+![AtlasMind Agentic RAG](screenshots/04-agentic-rag-research.png)
 
 ### 5. Evidence & Source Citations
 
 View the evidence used to generate answers, including internal documents and external web sources.
 
-![NexusAI Citations](screenshots/05-agentic-rag-citations.png)
+![AtlasMind Citations](screenshots/05-agentic-rag-citations.png)
 
 ### 6. Agentic RAG Execution Metrics
 
 Inspect query rewriting, evidence sufficiency, retry count, and web retrieval results.
 
-![NexusAI Execution Metrics](screenshots/06-agentic-rag-execution-metrics.png)
+![AtlasMind Execution Metrics](screenshots/06-agentic-rag-execution-metrics.png)
 
 ### 7. Evaluation Dashboard
 
 Monitor retrieval quality, answer quality, and system performance through evaluation metrics.
 
-![NexusAI Evaluation Dashboard](screenshots/07-evaluation-dashboard.png)
+![AtlasMind Evaluation Dashboard](screenshots/07-evaluation-dashboard.png)
 
 ### 8. Enterprise Database & Text-to-SQL
 
 Query structured AdventureWorks enterprise data using natural language and inspect the generated SQL queries and database results.
 
-![NexusAI Enterprise Text-to-SQL](screenshots/08-enterprise-text-to-sql.png)
-![NexusAI Enterprise Text-to-SQL](screenshots/09-enterprise-text-to-sql.png)
-![NexusAI Enterprise Text-to-SQL](screenshots/10-enterprise-text-to-sql.png)
+![AtlasMind Enterprise Text-to-SQL](screenshots/08-enterprise-text-to-sql.png)
+![AtlasMind Enterprise Text-to-SQL](screenshots/09-enterprise-text-to-sql.png)
+![AtlasMind Enterprise Text-to-SQL](screenshots/10-enterprise-text-to-sql.png)
 
 
 ### 9. SQL Validation & Execution
@@ -361,25 +363,40 @@ Demonstrate AST-based SQL validation, read-only database access, and safe SQL ex
 
 Show the networked Streamable HTTP MCP server, client connection, and available tools.
 
-![NexusAI MCP Integration](screenshots/10-mcp-server-integration.png)
-![NexusAI MCP Integration](screenshots/11-mcp-server-integration.png)
+![AtlasMind MCP Integration](screenshots/10-mcp-server-integration.png)
+![AtlasMind MCP Integration](screenshots/11-mcp-server-integration.png)
 
 
 ### 11. Support Ticket Management
 
 Demonstrate support ticket creation, department-based filtering, and PostgreSQL persistence through MCP tools.
 
-![NexusAI Support Tickets](screenshots/11-support-ticket-management.png)
-![NexusAI Support Tickets](screenshots/12-support-ticket-management.png)
+![AtlasMind Support Tickets](screenshots/11-support-ticket-management.png)
+![AtlasMind Support Tickets](screenshots/12-support-ticket-management.png)
 
 ### 12. Three-Way Agentic Query Routing
 
-Visualize how NexusAI routes queries between PostgreSQL, internal document retrieval, and external web search.
+Visualize how AtlasMind routes queries between PostgreSQL, internal document retrieval, and external web search.
 
 
 ---
 
 ## Getting Started
+
+The source repository is [Vishvendra42/atlasmind-rag](https://github.com/Vishvendra42/atlasmind-rag).
+
+### Hosting the Complete Application
+
+This is a Python application with supporting services. A complete deployment requires the Streamlit app, MCP server, Qdrant, and the initialized AdventureWorks PostgreSQL database from `docker-compose.yml`.
+
+- Supply `GEMINI_API_KEY` and `TAVILY_API_KEY` through the hosting provider's secret settings.
+- Set `GEMINI_MODEL` and `EMBEDDING_MODEL` to models available to your Gemini account.
+- Configure `QDRANT_URL`, `DATABASE_URL`, `DATABASE_WRITE_URL`, and `MCP_SERVER_URL` for the deployed private services.
+- Preserve the shared `data/processed` directory between the app and MCP server, and persistent storage for PostgreSQL, Qdrant, uploaded documents, and evaluation results.
+- Publish only the Streamlit interface through HTTPS. Keep database, vector store, and MCP endpoints private. Replace the Compose demonstration database passwords before hosting.
+- Verify document ingestion, cited answers, web research, and database queries before sharing the application URL.
+
+No live deployment URL has been configured yet. GitHub Pages cannot execute this Python application.
 
 ### Prerequisites
 
@@ -391,9 +408,9 @@ Visualize how NexusAI routes queries between PostgreSQL, internal document retri
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/tarunyadav13/NexusAI.git
+git clone https://github.com/Vishvendra42/atlasmind-rag.git
 
-cd NexusAI
+cd atlasmind-rag
 ```
 
 ### 2. Configure Environment Variables
@@ -431,7 +448,7 @@ Docker Compose also starts the application, Qdrant, MCP server, and other config
 
 | Service | Endpoint |
 |---|---|
-| NexusAI Streamlit Dashboard | `http://localhost:8501` |
+| AtlasMind Streamlit Dashboard | `http://localhost:8501` |
 | MCP Server (Streamable HTTP) | `http://localhost:8001/mcp` |
 | Qdrant Dashboard | `http://localhost:6333/dashboard` |
 | PostgreSQL | `localhost:5432` |
@@ -466,7 +483,7 @@ The agent analyzes the query and routes it to the appropriate knowledge source.
 
 ## Enterprise Database & Text-to-SQL
 
-NexusAI integrates PostgreSQL with the AdventureWorks enterprise dataset to support natural-language querying of structured organizational information.
+AtlasMind integrates PostgreSQL with the AdventureWorks enterprise dataset to support natural-language querying of structured organizational information.
 
 The workflow:
 
@@ -485,9 +502,9 @@ The SQL generation and execution process includes bounded error-feedback retries
 
 ## MCP Integration
 
-NexusAI provides a dedicated MCP server that exposes its capabilities to external MCP-compatible clients.
+AtlasMind provides a dedicated MCP server that exposes its capabilities to external MCP-compatible clients.
 
-Unlike a process-local STDIO-only integration, NexusAI uses a **networked Streamable HTTP architecture**.
+Unlike a process-local STDIO-only integration, AtlasMind uses a **networked Streamable HTTP architecture**.
 
 The server runs independently inside Docker Compose:
 
@@ -512,7 +529,7 @@ An optional STDIO transport is available for compatible local IDE integrations.
 
 ## Evaluation
 
-NexusAI includes independent workflows for evaluating retrieval quality, answer quality, and system performance.
+AtlasMind includes independent workflows for evaluating retrieval quality, answer quality, and system performance.
 
 ### Run Retrieval Evaluation
 

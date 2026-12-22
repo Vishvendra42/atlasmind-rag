@@ -21,7 +21,7 @@ def load_json(filename):
 
 def render():
 
-    st.title("📊 NexusAI Analytics")
+    st.title("📊 AtlasMind Analytics")
 
     st.caption("Monitor retrieval, answer quality and system performance.")
 

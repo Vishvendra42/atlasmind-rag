@@ -72,10 +72,10 @@ def calculate_citation_coverage(answers):
 
 def render():
 
-    st.title("📊 NexusAI Evaluation Dashboard")
+    st.title("📊 AtlasMind Evaluation Dashboard")
 
     st.caption(
-        "Performance evaluation of NexusAI's retrieval, "
+        "Performance evaluation of AtlasMind's retrieval, "
         "answer generation, and system latency."
     )
 

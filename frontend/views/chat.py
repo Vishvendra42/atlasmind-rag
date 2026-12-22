@@ -42,7 +42,7 @@ def generate_answer(query, results):
         )
 
     prompt = f"""
-You are NexusAI, an intelligent document question-answering assistant.
+You are AtlasMind, an intelligent document question-answering assistant.
 
 Answer the user's question using ONLY the provided evidence.
 
@@ -66,7 +66,7 @@ Answer:
 
 def render():
 
-    st.title("💬 NexusAI Chat")
+    st.title("💬 AtlasMind Chat")
 
     st.caption(
         "Ask questions about your indexed documents."
@@ -87,7 +87,7 @@ def render():
                     display_sources(message["sources"])
 
     query = st.chat_input(
-        "Ask NexusAI anything about your documents..."
+        "Ask AtlasMind anything about your documents..."
     )
 
     if query:

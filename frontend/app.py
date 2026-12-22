@@ -22,7 +22,7 @@ from views import (
 )
 
 st.set_page_config(
-    page_title="NexusAI",
+    page_title="AtlasMind",
     page_icon="🧠",
     layout="wide",
     initial_sidebar_state="expanded"

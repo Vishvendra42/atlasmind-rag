@@ -10,7 +10,7 @@ def render():
     st.title("🔬 Research Assistant")
 
     st.caption(
-        "Ask complex questions and let NexusAI retrieve and synthesize "
+        "Ask complex questions and let AtlasMind retrieve and synthesize "
         "information from your indexed documents."
     )
 

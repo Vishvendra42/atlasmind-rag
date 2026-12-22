@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+# Hosting secrets
+.streamlit/secrets.toml
+frontend/.streamlit/secrets.toml
+
 # Python virtual environments
 .venv/
 venv/

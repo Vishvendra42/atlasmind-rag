@@ -10,7 +10,7 @@ def render():
     st.title("📄 Document Management")
 
     st.caption(
-        "Upload documents and add them to your NexusAI knowledge base."
+        "Upload documents and add them to your AtlasMind knowledge base."
     )
 
     uploaded_files = st.file_uploader(

@@ -10,7 +10,7 @@ def render():
     st.title("📚 Knowledge Base")
 
     st.write(
-        "Build your NexusAI knowledge base using PDFs and webpages."
+        "Build your AtlasMind knowledge base using PDFs and webpages."
     )
 
     st.divider()

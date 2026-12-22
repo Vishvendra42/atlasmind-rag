@@ -9,7 +9,7 @@ def render_sidebar():
         st.markdown(
             """
             <h1 style="text-align:center;">
-                🧠 NexusAI
+                🧠 AtlasMind
             </h1>
             <p style="text-align:center;color:gray;">
                 Agentic RAG Platform
@@ -75,7 +75,7 @@ def render_sidebar():
         st.markdown(
             """
             <div style="text-align:center;color:gray;">
-                NexusAI v1.0<br><br>
+                AtlasMind v1.0<br><br>
                 Gemini · Qdrant · LangGraph · MCP
             </div>
             """,

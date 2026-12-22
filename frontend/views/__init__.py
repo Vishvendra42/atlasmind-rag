@@ -1,1 +1,1 @@
-# NexusAI frontend views package
+# AtlasMind frontend views package
