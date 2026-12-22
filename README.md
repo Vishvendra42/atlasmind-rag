@@ -1,6 +1,8 @@
 # AtlasMind — Enterprise Agentic RAG & Multi-Tool Knowledge Platform
 
-> Portfolio adaptation of [NexusAI by tarunyadav13](https://github.com/tarunyadav13/NexusAI). This fork changes the display name to AtlasMind while preserving the original architecture and implementation. The Python package and Docker service remain named `nexusai` for compatibility. Existing screenshots show the original branding.
+Maintained and deployed by [Vishvendra Yadav](https://github.com/Vishvendra42).
+
+AtlasMind is the independently maintained version of this project. The Python package and Docker service remain named `nexusai` for compatibility. Existing screenshots show the earlier branding.
 
 **Live dashboard:** [Open AtlasMind](https://atlasmind-production-b4033a9a.up.railway.app/)
 
