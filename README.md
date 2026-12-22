@@ -2,6 +2,10 @@
 
 > Portfolio adaptation of [NexusAI by tarunyadav13](https://github.com/tarunyadav13/NexusAI). This fork changes the display name to AtlasMind while preserving the original architecture and implementation. The Python package and Docker service remain named `nexusai` for compatibility. Existing screenshots show the original branding.
 
+**Live dashboard:** [Open AtlasMind](https://atlasmind-production-b4033a9a.up.railway.app/)
+
+Deployment status: the dashboard is online with idle sleeping enabled. AI answers and web search require owner-supplied Gemini and Tavily API keys; enterprise database and MCP features require the supporting services described below. The current hosted deployment is a dashboard preview, not a fully configured AI service. Hosting uses Railway's unpaid trial allowance; availability is subject to its credit and resource limits.
+
 An end-to-end **Enterprise Agentic Retrieval-Augmented Generation (RAG)** platform combining hybrid retrieval, semantic search, BM25 keyword search, cross-encoder reranking, multi-source document ingestion, live web search, enterprise database querying, and Model Context Protocol (MCP) integrations.
 
 AtlasMind intelligently routes queries across three knowledge sources:
@@ -396,7 +400,7 @@ This is a Python application with supporting services. A complete deployment req
 - Publish only the Streamlit interface through HTTPS. Keep database, vector store, and MCP endpoints private. Replace the Compose demonstration database passwords before hosting.
 - Verify document ingestion, cited answers, web research, and database queries before sharing the application URL.
 
-No live deployment URL has been configured yet. GitHub Pages cannot execute this Python application.
+The dashboard preview is deployed on Railway at the link above. GitHub Pages cannot execute this Python application.
 
 ### Prerequisites
 
