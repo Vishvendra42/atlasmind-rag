@@ -1,3 +1,5 @@
+name: atlasmind
+
 services:
   postgres:
     build: ./db
@@ -8,14 +10,15 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres_admin_password
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d atlasmind_org"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d atlasmind_org"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      start_period: 180s
+      retries: 20
 
   mcp-server:
     build:
@@ -25,18 +28,32 @@ services:
     container_name: atlasmind-mcp
     restart: unless-stopped
     command: python -m atlasmind.mcp_server.server
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',8001),5); s.close()"]
+      interval: 10s
+      timeout: 10s
+      start_period: 120s
+      retries: 12
     ports:
-      - "8001:8001"
+      - "127.0.0.1:8001:8001"
     env_file:
       - .env
     environment:
       PYTHONPATH: /app/src
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_PATH: /app/data/vectorstore
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "1"
       DATABASE_URL: postgresql://atlasmind_readonly:readonly_pass@postgres:5432/atlasmind_org
       DATABASE_WRITE_URL: postgresql://postgres:postgres_admin_password@postgres:5432/atlasmind_org
     volumes:
       - ./src:/app/src
+      - ./scripts:/app/scripts:ro
       - ./data/processed:/app/data/processed
+      - model_cache:/root/.cache/huggingface
     depends_on:
+      qdrant:
+        condition: service_healthy
       postgres:
         condition: service_healthy
 
@@ -66,30 +83,36 @@ services:
     container_name: atlasmind-app
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8501:8501"
+      - "127.0.0.1:${ATLASMIND_PORT:-8510}:8501"
     env_file:
       - .env
     environment:
       PYTHONPATH: /app/src
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "1"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
       QDRANT_URL: http://qdrant:6333
       QDRANT_PATH: /app/data/vectorstore
       DATABASE_URL: postgresql://atlasmind_readonly:readonly_pass@postgres:5432/atlasmind_org
       MCP_SERVER_URL: http://mcp-server:8001/mcp
     volumes:
       - ./src:/app/src
+      - ./scripts:/app/scripts:ro
       - ./data/raw:/app/data/raw
       - ./data/processed:/app/data/processed
       - ./src/atlasmind/evaluation/results:/app/src/atlasmind/evaluation/results
       - mlflow_data:/app/mlflow_data
+      - model_cache:/root/.cache/huggingface
     depends_on:
       qdrant:
         condition: service_healthy
       postgres:
         condition: service_healthy
       mcp-server:
-        condition: service_started
+        condition: service_healthy
 
 volumes:
   qdrant_data:
   mlflow_data:
   pg_data:
+  model_cache:

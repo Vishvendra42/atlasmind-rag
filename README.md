@@ -309,6 +309,24 @@ atlasmind-rag/
 
 The source repository is [Vishvendra42/atlasmind-rag](https://github.com/Vishvendra42/atlasmind-rag).
 
+### Run on Your Windows Computer
+
+1. Double-click `Configure-AtlasMind.cmd` and enter your Gemini and Tavily API keys in the hidden prompts. They are saved only in the ignored local `.env` file.
+2. Double-click `Start-AtlasMind.cmd`.
+3. Open [AtlasMind on this device](http://localhost:8510).
+
+The launcher uses Docker Desktop when its engine is available. Otherwise, it installs a separate WSL2 distribution named `AtlasMind` with Docker Engine; its runtime and container data are stored in `D:\AtlasMindRuntime`. Your existing Ubuntu distribution is not changed. WSL2 must already be available. The runtime location can be changed by running `scripts/local/Install-LocalDocker.ps1 -RuntimeDirectory E:\AtlasMindRuntime` before the first start.
+
+Allow at least 15 GB of free disk space and use a computer with 16 GB RAM. The first start downloads the application dependencies, initializes AdventureWorks PostgreSQL, and prepares the reranker model cache before opening the dashboard. Gemini and Tavily still require internet access and remain subject to the API providers' quotas.
+
+Use `Stop-AtlasMind.cmd` to stop the services without deleting data. Use `Check-AtlasMind.cmd` to verify the dashboard, enterprise schema, read-only database role, vector service, and MCP connection. Run `scripts/local/Status-AtlasMind.ps1` to inspect service status. Local ports bind to this device's loopback interface. The local URL works on this computer; it is not a public sharing URL.
+
+For a terminal launch:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local/Start-AtlasMind.ps1
+```
+
 ### Hosting the Complete Application
 
 This is a Python application with supporting services. A complete deployment requires the Streamlit app, MCP server, Qdrant, and the initialized AdventureWorks PostgreSQL database from `docker-compose.yml`.
@@ -372,7 +390,7 @@ Docker Compose also starts the application, Qdrant, MCP server, and other config
 
 | Service | Endpoint |
 |---|---|
-| AtlasMind Streamlit Dashboard | `http://localhost:8501` |
+| AtlasMind Streamlit Dashboard | `http://localhost:8510` |
 | MCP Server (Streamable HTTP) | `http://localhost:8001/mcp` |
 | Qdrant Dashboard | `http://localhost:6333/dashboard` |
 | PostgreSQL | `localhost:5432` |
