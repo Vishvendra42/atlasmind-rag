@@ -15,7 +15,7 @@ INSERT INTO operations.support_tickets (title, department, priority, status) VAL
 ('Warehouse barcode scanner sync failure', 'Operations', 'CRITICAL', 'OPEN');
 
 -- Read-only role for Text-to-SQL
-CREATE USER nexus_readonly WITH PASSWORD 'readonly_pass';
-GRANT CONNECT ON DATABASE nexus_org TO nexus_readonly;
-GRANT USAGE ON SCHEMA humanresources, sales, production, purchasing, person, operations TO nexus_readonly;
-GRANT SELECT ON ALL TABLES IN SCHEMA humanresources, sales, production, purchasing, person, operations TO nexus_readonly;
+CREATE USER atlasmind_readonly WITH PASSWORD 'readonly_pass';
+GRANT CONNECT ON DATABASE atlasmind_org TO atlasmind_readonly;
+GRANT USAGE ON SCHEMA humanresources, sales, production, purchasing, person, operations TO atlasmind_readonly;
+GRANT SELECT ON ALL TABLES IN SCHEMA humanresources, sales, production, purchasing, person, operations TO atlasmind_readonly;

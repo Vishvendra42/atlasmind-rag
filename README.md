@@ -2,8 +2,6 @@
 
 Maintained and deployed by [Vishvendra Yadav](https://github.com/Vishvendra42).
 
-AtlasMind is the independently maintained version of this project. The Python package and Docker service remain named `nexusai` for compatibility. Existing screenshots show the earlier branding.
-
 **Live dashboard:** [Open AtlasMind](https://atlasmind-production-b4033a9a.up.railway.app/)
 
 Deployment status: the dashboard is online with idle sleeping enabled. AI answers and web search require owner-supplied Gemini and Tavily API keys; enterprise database and MCP features require the supporting services described below. The current hosted deployment is a dashboard preview, not a fully configured AI service. Hosting uses Railway's unpaid trial allowance; availability is subject to its credit and resource limits.
@@ -60,7 +58,7 @@ Key capabilities:
 
 **Defense-in-Depth SQL Security:**
 
-- Uses a restricted `nexus_readonly` PostgreSQL role with SELECT-only permissions for organizational data.
+- Uses a restricted `atlasmind_readonly` PostgreSQL role with SELECT-only permissions for organizational data.
 - Validates generated SQL using `sqlglot` AST parsing.
 - Blocks non-SELECT statements before execution.
 - Prevents unauthorized database modifications through the read-only query interface.
@@ -112,7 +110,7 @@ The MCP server runs as an independent containerized microservice and communicate
 | `list_open_tickets` | Retrieves open support tickets, optionally filtered by department. |
 | `create_support_ticket` | Creates and persists structured support tickets. |
 | `search_documents` | Hybrid retrieval across indexed Qdrant collections. |
-| `ask_nexusai` | Executes the complete Agentic RAG workflow. |
+| `ask_atlasmind` | Executes the complete Agentic RAG workflow. |
 | `list_documents` | Lists documents available in the knowledge base. |
 | `get_document_details` | Retrieves metadata and details about indexed documents. |
 | `search_web` | Performs external web searches using Tavily. |
@@ -281,7 +279,7 @@ atlasmind-rag/
 │   ├── evaluate_answers.py
 │   └── benchmark_retrieval.py
 │
-├── src/nexusai/
+├── src/atlasmind/
 │   ├── agentic/               # LangGraph workflow and MCP client
 │   ├── database/               # Text-to-SQL and SQL validation
 │   ├── embeddings/             # Gemini embedding generation
@@ -304,86 +302,6 @@ atlasmind-rag/
 ├── Dockerfile
 └── requirements.txt
 ```
-
----
-
-## Application Screenshots
-
-### 1. Internal Document Chat
-
-Ask questions about indexed documents using Retrieval-Augmented Generation (RAG), with evidence-based answers and citations.
-
-![AtlasMind Internal Chat](screenshots/01-chat-internal-rag.png)
-
-### 2. Knowledge Base & URL Ingestion
-
-Upload PDF, TXT, and DOCX documents or ingest webpages directly into the knowledge base.
-
-![AtlasMind Knowledge Base](screenshots/02-knowledge-base-url-ingestion.png)
-
-### 3. Webpage-Based Question Answering
-
-Retrieve and use indexed webpage content to generate answers with source citations.
-
-![AtlasMind Webpage Chat](screenshots/03-chat-webpage-answer.png)
-
-### 4. Agentic RAG Research
-
-Use an agentic workflow to determine whether a query requires internal retrieval or external web research.
-
-![AtlasMind Agentic RAG](screenshots/04-agentic-rag-research.png)
-
-### 5. Evidence & Source Citations
-
-View the evidence used to generate answers, including internal documents and external web sources.
-
-![AtlasMind Citations](screenshots/05-agentic-rag-citations.png)
-
-### 6. Agentic RAG Execution Metrics
-
-Inspect query rewriting, evidence sufficiency, retry count, and web retrieval results.
-
-![AtlasMind Execution Metrics](screenshots/06-agentic-rag-execution-metrics.png)
-
-### 7. Evaluation Dashboard
-
-Monitor retrieval quality, answer quality, and system performance through evaluation metrics.
-
-![AtlasMind Evaluation Dashboard](screenshots/07-evaluation-dashboard.png)
-
-### 8. Enterprise Database & Text-to-SQL
-
-Query structured AdventureWorks enterprise data using natural language and inspect the generated SQL queries and database results.
-
-![AtlasMind Enterprise Text-to-SQL](screenshots/08-enterprise-text-to-sql.png)
-![AtlasMind Enterprise Text-to-SQL](screenshots/09-enterprise-text-to-sql.png)
-![AtlasMind Enterprise Text-to-SQL](screenshots/10-enterprise-text-to-sql.png)
-
-
-### 9. SQL Validation & Execution
-
-Demonstrate AST-based SQL validation, read-only database access, and safe SQL execution.
-
-
-### 10. MCP Server & Tool Integration
-
-Show the networked Streamable HTTP MCP server, client connection, and available tools.
-
-![AtlasMind MCP Integration](screenshots/10-mcp-server-integration.png)
-![AtlasMind MCP Integration](screenshots/11-mcp-server-integration.png)
-
-
-### 11. Support Ticket Management
-
-Demonstrate support ticket creation, department-based filtering, and PostgreSQL persistence through MCP tools.
-
-![AtlasMind Support Tickets](screenshots/11-support-ticket-management.png)
-![AtlasMind Support Tickets](screenshots/12-support-ticket-management.png)
-
-### 12. Three-Way Agentic Query Routing
-
-Visualize how AtlasMind routes queries between PostgreSQL, internal document retrieval, and external web search.
-
 
 ---
 
@@ -472,7 +390,7 @@ Alternatively, upload documents or ingest webpages directly through the Streamli
 Run document indexing:
 
 ```bash
-docker compose exec nexusai python scripts/index_documents.py
+docker compose exec atlasmind python scripts/index_documents.py
 ```
 
 ### 6. Run Agentic RAG from the CLI
@@ -480,7 +398,7 @@ docker compose exec nexusai python scripts/index_documents.py
 Execute an agentic query:
 
 ```bash
-docker compose exec nexusai python scripts/run_agentic_rag.py --query "How many employees work in each department?"
+docker compose exec atlasmind python scripts/run_agentic_rag.py --query "How many employees work in each department?"
 ```
 
 The agent analyzes the query and routes it to the appropriate knowledge source.
@@ -540,19 +458,19 @@ AtlasMind includes independent workflows for evaluating retrieval quality, answe
 ### Run Retrieval Evaluation
 
 ```bash
-docker compose exec nexusai python scripts/evaluate_retrieval.py
+docker compose exec atlasmind python scripts/evaluate_retrieval.py
 ```
 
 ### Run Answer Quality Evaluation
 
 ```bash
-docker compose exec nexusai python scripts/evaluate_answers.py
+docker compose exec atlasmind python scripts/evaluate_answers.py
 ```
 
 ### Run Retrieval Benchmarking
 
 ```bash
-docker compose exec nexusai python scripts/benchmark_retrieval.py
+docker compose exec atlasmind python scripts/benchmark_retrieval.py
 ```
 
 Evaluation results can be inspected through the Streamlit Evaluation Dashboard.

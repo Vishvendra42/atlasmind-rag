@@ -1,13 +1,13 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from nexusai.ingestion.schemas import (
+from atlasmind.ingestion.schemas import (
     DocumentMetadata,
     DocumentChunk,
     LoadedDocument
 )
 
-from nexusai.ingestion.exceptions import (
+from atlasmind.ingestion.exceptions import (
     MetadataGenerationError
 )
 

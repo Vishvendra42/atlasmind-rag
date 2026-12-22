@@ -7,8 +7,8 @@ import logging
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-from nexusai.agentic.llm import GeminiLLM
-from nexusai.agentic.web_search import WebSearchService
+from atlasmind.agentic.llm import GeminiLLM
+from atlasmind.agentic.web_search import WebSearchService
 
 
 logger = logging.getLogger(__name__)
@@ -95,7 +95,7 @@ Return ONLY one word: DATABASE, WEB, or INTERNAL.
                 return {
                     "db_results": [{
                         "title": "Enterprise Support Ticket Created (MCP)",
-                        "source": "postgres://nexus_org/operations.support_tickets",
+                        "source": "postgres://atlasmind_org/operations.support_tickets",
                         "content": content,
                         "source_type": "enterprise_db",
                     }],
@@ -112,7 +112,7 @@ Return ONLY one word: DATABASE, WEB, or INTERNAL.
                 return {
                     "db_results": [{
                         "title": "Enterprise Support Tickets (MCP)",
-                        "source": "postgres://nexus_org/operations.support_tickets",
+                        "source": "postgres://atlasmind_org/operations.support_tickets",
                         "content": content,
                         "source_type": "enterprise_db",
                     }],
@@ -142,7 +142,7 @@ Return ONLY one word: DATABASE, WEB, or INTERNAL.
             return {
                 "db_results": [{
                     "title": "AdventureWorks Enterprise Database (PostgreSQL via MCP)",
-                    "source": f"postgres://nexus_org ({executed_sql})",
+                    "source": f"postgres://atlasmind_org ({executed_sql})",
                     "content": formatted_table,
                     "source_type": "enterprise_db",
                 }],
@@ -345,7 +345,7 @@ Return only the improved query.
         context = "\n\n".join(context_parts)
 
         prompt = f"""
-You are NexusAI, an evidence-grounded enterprise assistant.
+You are AtlasMind, an evidence-grounded enterprise assistant.
 
 Answer the user's question using ONLY the supplied evidence.
 

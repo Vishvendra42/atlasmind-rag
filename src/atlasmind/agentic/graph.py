@@ -4,9 +4,9 @@ from dotenv import load_dotenv
 
 from langgraph.graph import StateGraph, START, END
 
-from nexusai.agentic.state import AgenticRAGState
-from nexusai.agentic.nodes import AgenticRAGNodes
-from nexusai.retrieval.hybrid_retriever import HybridRetriever
+from atlasmind.agentic.state import AgenticRAGState
+from atlasmind.agentic.nodes import AgenticRAGNodes
+from atlasmind.retrieval.hybrid_retriever import HybridRetriever
 
 
 ROOT_DIR = Path(__file__).resolve().parents[3]

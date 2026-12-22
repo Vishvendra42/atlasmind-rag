@@ -6,11 +6,11 @@ from pathlib import Path
 import psycopg
 from mcp.server.fastmcp import FastMCP
 
-from nexusai.retrieval.hybrid_retriever import HybridRetriever
-from nexusai.agentic.graph import build_agentic_graph
-from nexusai.agentic.web_search import WebSearchService
-from nexusai.ingestion.url_loader import URLLoader
-from nexusai.database.sql_agent import query_enterprise_db, get_compact_schema
+from atlasmind.retrieval.hybrid_retriever import HybridRetriever
+from atlasmind.agentic.graph import build_agentic_graph
+from atlasmind.agentic.web_search import WebSearchService
+from atlasmind.ingestion.url_loader import URLLoader
+from atlasmind.database.sql_agent import query_enterprise_db, get_compact_schema
 
 
 logging.basicConfig(
@@ -25,10 +25,10 @@ MCP_TRANSPORT = os.getenv("MCP_TRANSPORT", "streamable-http")
 
 WRITE_DB_URL = os.getenv(
     "DATABASE_WRITE_URL",
-    "postgresql://postgres:postgres_admin_password@localhost:5432/nexus_org",
+    "postgresql://postgres:postgres_admin_password@localhost:5432/atlasmind_org",
 )
 
-mcp = FastMCP("NexusAI-Enterprise", host=MCP_HOST, port=MCP_PORT)
+mcp = FastMCP("AtlasMind-Enterprise", host=MCP_HOST, port=MCP_PORT)
 
 ROOT_DIR = Path(__file__).resolve().parents[3]
 PROCESSED_DIR = ROOT_DIR / "data" / "processed"
@@ -179,13 +179,13 @@ def search_documents(query: str, limit: int = 5) -> dict:
 
 
 # =========================================
-# AGENTIC NEXUSAI
+# AGENTIC ATLASMIND
 # =========================================
 
 @mcp.tool(
-    description="Ask NexusAI a question using Agentic RAG. Retrieves internal documents, optionally searches the web, evaluates evidence, and returns a grounded answer with citations."
+    description="Ask AtlasMind a question using Agentic RAG. Retrieves internal documents, optionally searches the web, evaluates evidence, and returns a grounded answer with citations."
 )
-def ask_nexusai(query: str, use_web: bool = True) -> dict:
+def ask_atlasmind(query: str, use_web: bool = True) -> dict:
     if not query.strip():
         return {"error": "Query cannot be empty"}
 
@@ -231,7 +231,7 @@ def ask_nexusai(query: str, use_web: bool = True) -> dict:
 # =========================================
 
 @mcp.tool(
-    description="List all documents indexed in the NexusAI knowledge base, including their titles, source paths, and source types."
+    description="List all documents indexed in the AtlasMind knowledge base, including their titles, source paths, and source types."
 )
 def list_documents() -> dict:
     documents = []

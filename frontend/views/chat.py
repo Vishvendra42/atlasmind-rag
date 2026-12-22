@@ -6,7 +6,7 @@ from components.citations import display_sources
 @st.cache_resource
 def load_retriever():
 
-    from nexusai.retrieval.hybrid_retriever import HybridRetriever
+    from atlasmind.retrieval.hybrid_retriever import HybridRetriever
 
     return HybridRetriever(
         dense_top_k=10,
@@ -20,7 +20,7 @@ def load_retriever():
 @st.cache_resource
 def load_llm():
 
-    from nexusai.agentic.llm import GeminiLLM
+    from atlasmind.agentic.llm import GeminiLLM
 
     return GeminiLLM()
 

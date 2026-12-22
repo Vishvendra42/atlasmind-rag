@@ -2,12 +2,12 @@ import logging
 from pathlib import Path
 import json
 
-from nexusai.embeddings.generator import EmbeddingGenerator
-from nexusai.vectorstore.qdrant_store import QdrantStore
+from atlasmind.embeddings.generator import EmbeddingGenerator
+from atlasmind.vectorstore.qdrant_store import QdrantStore
 
-from nexusai.retrieval.bm25_retriever import BM25Retriever
-from nexusai.retrieval.fusion import reciprocal_rank_fusion
-from nexusai.retrieval.reranker import BGEReranker
+from atlasmind.retrieval.bm25_retriever import BM25Retriever
+from atlasmind.retrieval.fusion import reciprocal_rank_fusion
+from atlasmind.retrieval.reranker import BGEReranker
 
 
 logger = logging.getLogger(__name__)

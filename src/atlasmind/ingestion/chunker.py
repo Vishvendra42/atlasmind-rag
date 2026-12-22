@@ -4,12 +4,12 @@ from langchain_text_splitters import (
     RecursiveCharacterTextSplitter
 )
 
-from nexusai.ingestion.schemas import (
+from atlasmind.ingestion.schemas import (
     ExtractedPage,
     DocumentChunk
 )
 
-from nexusai.ingestion.exceptions import ChunkingError
+from atlasmind.ingestion.exceptions import ChunkingError
 
 
 logger = logging.getLogger(__name__)

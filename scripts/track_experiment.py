@@ -6,7 +6,7 @@ import mlflow
 ROOT_DIR = Path(__file__).resolve().parents[1]
 
 RESULTS_DIR = (
-    ROOT_DIR / "src" / "nexusai" / "evaluation" / "results"
+    ROOT_DIR / "src" / "atlasmind" / "evaluation" / "results"
 )
 
 # Use SQLite instead of the deprecated filesystem backend.
@@ -16,7 +16,7 @@ TRACKING_URI = f"sqlite:///{DATABASE_PATH.as_posix()}"
 
 mlflow.set_tracking_uri(TRACKING_URI)
 
-mlflow.set_experiment("NexusAI-RAG-Evaluation")
+mlflow.set_experiment("AtlasMind-RAG-Evaluation")
 
 
 def log_json_results(filename, run_name):

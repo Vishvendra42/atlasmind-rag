@@ -2,7 +2,7 @@ import argparse
 import logging
 import time
 
-from nexusai.retrieval.hybrid_retriever import HybridRetriever
+from atlasmind.retrieval.hybrid_retriever import HybridRetriever
 
 
 logging.basicConfig(
@@ -41,7 +41,7 @@ def main():
             time.perf_counter() - start
         ) * 1000
 
-        print("\n========== NEXUSAI HYBRID SEARCH ==========\n")
+        print("\n========== ATLASMIND HYBRID SEARCH ==========\n")
 
         print("Query:", response["query"])
 

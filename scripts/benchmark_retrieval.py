@@ -5,18 +5,18 @@ import time
 
 from pathlib import Path
 
-from nexusai.retrieval.hybrid_retriever import HybridRetriever
+from atlasmind.retrieval.hybrid_retriever import HybridRetriever
 
 logging.basicConfig(level=logging.INFO)
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 
 DATASET_PATH = (
-    ROOT_DIR / "src/nexusai/evaluation/datasets/retrieval_eval.json"
+    ROOT_DIR / "src/atlasmind/evaluation/datasets/retrieval_eval.json"
 )
 
 RESULTS_DIR = (
-    ROOT_DIR / "src/nexusai/evaluation/results"
+    ROOT_DIR / "src/atlasmind/evaluation/results"
 )
 
 
@@ -80,7 +80,7 @@ def main():
     with open(output_path, "w", encoding="utf-8") as file:
         json.dump(output, file, indent=4)
 
-    print("\nNEXUSAI PERFORMANCE BENCHMARK")
+    print("\nATLASMIND PERFORMANCE BENCHMARK")
 
     print(json.dumps(summary, indent=4))
 

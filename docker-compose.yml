@@ -1,10 +1,10 @@
 services:
   postgres:
     build: ./db
-    container_name: nexusai-postgres
+    container_name: atlasmind-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: nexus_org
+      POSTGRES_DB: atlasmind_org
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres_admin_password
     ports:
@@ -12,7 +12,7 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d nexus_org"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d atlasmind_org"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -21,18 +21,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: nexusai-app:latest
-    container_name: nexusai-mcp
+    image: atlasmind-app:latest
+    container_name: atlasmind-mcp
     restart: unless-stopped
-    command: python -m nexusai.mcp_server.server
+    command: python -m atlasmind.mcp_server.server
     ports:
       - "8001:8001"
     env_file:
       - .env
     environment:
       PYTHONPATH: /app/src
-      DATABASE_URL: postgresql://nexus_readonly:readonly_pass@postgres:5432/nexus_org
-      DATABASE_WRITE_URL: postgresql://postgres:postgres_admin_password@postgres:5432/nexus_org
+      DATABASE_URL: postgresql://atlasmind_readonly:readonly_pass@postgres:5432/atlasmind_org
+      DATABASE_WRITE_URL: postgresql://postgres:postgres_admin_password@postgres:5432/atlasmind_org
     volumes:
       - ./src:/app/src
       - ./data/processed:/app/data/processed
@@ -42,7 +42,7 @@ services:
 
   qdrant:
     image: qdrant/qdrant:latest
-    container_name: nexusai-qdrant
+    container_name: atlasmind-qdrant
     restart: unless-stopped
     ports:
       - "127.0.0.1:6333:6333"
@@ -58,12 +58,12 @@ services:
       timeout: 5s
       retries: 5
 
-  nexusai:
+  atlasmind:
     build:
       context: .
       dockerfile: Dockerfile
-    image: nexusai-app:latest
-    container_name: nexusai-app
+    image: atlasmind-app:latest
+    container_name: atlasmind-app
     restart: unless-stopped
     ports:
       - "127.0.0.1:8501:8501"
@@ -73,13 +73,13 @@ services:
       PYTHONPATH: /app/src
       QDRANT_URL: http://qdrant:6333
       QDRANT_PATH: /app/data/vectorstore
-      DATABASE_URL: postgresql://nexus_readonly:readonly_pass@postgres:5432/nexus_org
+      DATABASE_URL: postgresql://atlasmind_readonly:readonly_pass@postgres:5432/atlasmind_org
       MCP_SERVER_URL: http://mcp-server:8001/mcp
     volumes:
       - ./src:/app/src
       - ./data/raw:/app/data/raw
       - ./data/processed:/app/data/processed
-      - ./src/nexusai/evaluation/results:/app/src/nexusai/evaluation/results
+      - ./src/atlasmind/evaluation/results:/app/src/atlasmind/evaluation/results
       - mlflow_data:/app/mlflow_data
     depends_on:
       qdrant:

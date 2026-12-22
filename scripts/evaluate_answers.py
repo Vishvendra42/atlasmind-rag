@@ -8,8 +8,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
-from nexusai.agentic.graph import build_agentic_graph
-from nexusai.agentic.llm import GeminiLLM
+from atlasmind.agentic.graph import build_agentic_graph
+from atlasmind.agentic.llm import GeminiLLM
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -21,11 +21,11 @@ load_dotenv(ROOT_DIR / ".env")
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 DATASET_PATH = (
-    ROOT_DIR / "src/nexusai/evaluation/datasets/answer_eval.json"
+    ROOT_DIR / "src/atlasmind/evaluation/datasets/answer_eval.json"
 )
 
 RESULTS_DIR = (
-    ROOT_DIR / "src/nexusai/evaluation/results"
+    ROOT_DIR / "src/atlasmind/evaluation/results"
 )
 
 
@@ -341,7 +341,7 @@ def main():
     with open(output_path, "w", encoding="utf-8") as file:
         json.dump(final_output, file, indent=4)
 
-    print("\nNEXUSAI FINAL ANSWER EVALUATION")
+    print("\nATLASMIND FINAL ANSWER EVALUATION")
 
     print(json.dumps(summary, indent=4))
 

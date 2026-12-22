@@ -2,7 +2,7 @@ import pytest
 
 from unittest.mock import MagicMock
 
-from nexusai.embeddings.generator import EmbeddingGenerator
+from atlasmind.embeddings.generator import EmbeddingGenerator
 
 
 @pytest.fixture

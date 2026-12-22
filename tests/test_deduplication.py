@@ -1,4 +1,4 @@
-from nexusai.ingestion.deduplication import (
+from atlasmind.ingestion.deduplication import (
     DocumentDeduplicator
 )
 
@@ -8,7 +8,7 @@ def test_hash_generation(tmp_path):
     file = tmp_path / "sample.txt"
 
     file.write_text(
-        "NexusAI testing"
+        "AtlasMind testing"
     )
 
     deduplicator = DocumentDeduplicator(
@@ -26,7 +26,7 @@ def test_duplicate_detection(tmp_path):
 
     file = tmp_path / "sample.txt"
 
-    file.write_text("NexusAI")
+    file.write_text("AtlasMind")
 
     deduplicator = DocumentDeduplicator(
         tmp_path / "manifest.json"
@@ -65,7 +65,7 @@ def test_manifest_persistence(tmp_path):
 
     file = tmp_path / "sample.txt"
 
-    file.write_text("NexusAI")
+    file.write_text("AtlasMind")
 
     manifest = tmp_path / "manifest.json"
 

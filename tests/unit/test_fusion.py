@@ -1,4 +1,4 @@
-from nexusai.retrieval.fusion import reciprocal_rank_fusion
+from atlasmind.retrieval.fusion import reciprocal_rank_fusion
 
 
 def test_rrf_fusion():

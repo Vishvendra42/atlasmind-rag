@@ -1,8 +1,8 @@
 import argparse
 import logging
 
-from nexusai.embeddings.generator import EmbeddingGenerator
-from nexusai.vectorstore.qdrant_store import QdrantStore
+from atlasmind.embeddings.generator import EmbeddingGenerator
+from atlasmind.vectorstore.qdrant_store import QdrantStore
 
 
 logging.basicConfig(

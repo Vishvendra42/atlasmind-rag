@@ -23,7 +23,7 @@ class QdrantStore:
 
         self.collection_name = os.getenv(
             "QDRANT_COLLECTION",
-            "nexusai_documents"
+            "atlasmind_documents"
         )
 
         self.dimension = int(
@@ -88,7 +88,7 @@ class QdrantStore:
 
             if isinstance(vector_config, dict):
                 raise ValueError(
-                    "NexusAI expects a single unnamed vector collection"
+                    "AtlasMind expects a single unnamed vector collection"
                 )
 
             existing_dimension = vector_config.size

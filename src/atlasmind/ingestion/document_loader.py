@@ -4,12 +4,12 @@ from pathlib import Path
 import pymupdf
 from docx import Document as DocxDocument
 
-from nexusai.ingestion.schemas import (
+from atlasmind.ingestion.schemas import (
     ExtractedPage,
     LoadedDocument
 )
 
-from nexusai.ingestion.exceptions import (
+from atlasmind.ingestion.exceptions import (
     UnsupportedFileTypeError,
     DocumentExtractionError,
     EmptyDocumentError

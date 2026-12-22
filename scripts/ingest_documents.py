@@ -14,7 +14,7 @@ sys.path.insert(
     str(PROJECT_ROOT / "src")
 )
 
-from nexusai.ingestion import IngestionPipeline
+from atlasmind.ingestion import IngestionPipeline
 
 
 def configure_logging():
@@ -41,7 +41,7 @@ def print_result(result):
 def main():
 
     parser = argparse.ArgumentParser(
-        description="NexusAI Multi-Source Ingestion CLI"
+        description="AtlasMind Multi-Source Ingestion CLI"
     )
 
     parser.add_argument(

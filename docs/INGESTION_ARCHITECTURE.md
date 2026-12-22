@@ -1,8 +1,8 @@
-# NexusAI - Document Ingestion Architecture
+# AtlasMind - Document Ingestion Architecture
 
 ## 1. Overview
 
-NexusAI implements a modular document ingestion pipeline
+AtlasMind implements a modular document ingestion pipeline
 for processing unstructured documents before embedding
 generation and vector storage.
 

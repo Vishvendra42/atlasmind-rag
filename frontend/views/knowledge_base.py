@@ -46,7 +46,7 @@ def render():
             sys.executable,
             "-c",
             (
-                "from nexusai.ingestion.pipeline import IngestionPipeline;"
+                "from atlasmind.ingestion.pipeline import IngestionPipeline;"
                 f"result=IngestionPipeline().ingest_url({url!r});"
                 "print(result.model_dump_json(indent=2));"
                 "raise SystemExit(0 if result.status in "

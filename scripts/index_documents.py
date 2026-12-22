@@ -3,8 +3,8 @@ import logging
 
 from pathlib import Path
 
-from nexusai.embeddings.generator import EmbeddingGenerator
-from nexusai.vectorstore.qdrant_store import QdrantStore
+from atlasmind.embeddings.generator import EmbeddingGenerator
+from atlasmind.vectorstore.qdrant_store import QdrantStore
 
 
 ROOT_DIR = Path(__file__).resolve().parents[1]

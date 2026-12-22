@@ -39,8 +39,8 @@ data/vectorstore/
 data/evaluation_datasets/
 
 # Generated evaluation results
-src/nexusai/evaluation/results/*
-!src/nexusai/evaluation/results/.gitkeep
+src/atlasmind/evaluation/results/*
+!src/atlasmind/evaluation/results/.gitkeep
 
 # MLflow artifacts
 mlruns/

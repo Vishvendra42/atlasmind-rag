@@ -1,4 +1,4 @@
-from nexusai.retrieval.bm25_retriever import BM25Retriever
+from atlasmind.retrieval.bm25_retriever import BM25Retriever
 
 
 def test_bm25_search():

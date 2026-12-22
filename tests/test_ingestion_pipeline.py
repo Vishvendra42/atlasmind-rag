@@ -1,6 +1,6 @@
 import json
 
-from nexusai.ingestion.pipeline import IngestionPipeline
+from atlasmind.ingestion.pipeline import IngestionPipeline
 
 
 def test_complete_ingestion(tmp_path):
@@ -55,7 +55,7 @@ def test_duplicate_ingestion(tmp_path):
     file = raw_dir / "report.txt"
 
     file.write_text(
-        "NexusAI duplicate testing."
+        "AtlasMind duplicate testing."
     )
 
     pipeline = IngestionPipeline(
@@ -78,7 +78,7 @@ def test_output_jsonl(tmp_path):
     file = tmp_path / "report.txt"
 
     file.write_text(
-        "NexusAI is a document intelligence platform."
+        "AtlasMind is a document intelligence platform."
     )
 
     pipeline = IngestionPipeline(

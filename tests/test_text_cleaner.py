@@ -1,4 +1,4 @@
-from nexusai.ingestion.text_cleaner import TextCleaner
+from atlasmind.ingestion.text_cleaner import TextCleaner
 
 
 def test_remove_extra_spaces():

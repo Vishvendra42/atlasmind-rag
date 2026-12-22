@@ -14,19 +14,19 @@ sys.path.insert(
     str(PROJECT_ROOT / "src")
 )
 
-from nexusai.agentic.graph import build_agentic_graph
+from atlasmind.agentic.graph import build_agentic_graph
 
 
 def main():
 
     parser = argparse.ArgumentParser(
-        description="NexusAI Agentic RAG"
+        description="AtlasMind Agentic RAG"
     )
 
     parser.add_argument(
         "--query",
         required=True,
-        help="Question to ask NexusAI"
+        help="Question to ask AtlasMind"
     )
 
     parser.add_argument(
@@ -41,7 +41,7 @@ def main():
 
     try:
 
-        print("\nInitializing NexusAI Agentic RAG...\n")
+        print("\nInitializing AtlasMind Agentic RAG...\n")
 
         graph, retriever = build_agentic_graph()
 
@@ -87,7 +87,7 @@ def main():
         # -----------------------------------------
 
         print("\n" + "=" * 60)
-        print("NEXUSAI AGENTIC RAG RESPONSE")
+        print("ATLASMIND AGENTIC RAG RESPONSE")
         print("=" * 60)
 
         print("\nQuestion:")

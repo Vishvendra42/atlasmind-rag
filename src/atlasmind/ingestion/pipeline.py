@@ -6,16 +6,16 @@ import logging
 from pathlib import Path
 from urllib.parse import urlparse
 
-from nexusai.ingestion.document_loader import DocumentLoader
-from nexusai.ingestion.url_loader import URLLoader
+from atlasmind.ingestion.document_loader import DocumentLoader
+from atlasmind.ingestion.url_loader import URLLoader
 
-from nexusai.ingestion.text_cleaner import TextCleaner
-from nexusai.ingestion.chunker import DocumentChunker
-from nexusai.ingestion.metadata import MetadataBuilder
-from nexusai.ingestion.deduplication import DocumentDeduplicator
+from atlasmind.ingestion.text_cleaner import TextCleaner
+from atlasmind.ingestion.chunker import DocumentChunker
+from atlasmind.ingestion.metadata import MetadataBuilder
+from atlasmind.ingestion.deduplication import DocumentDeduplicator
 
-from nexusai.ingestion.schemas import IngestionResult
-from nexusai.ingestion.exceptions import IngestionError
+from atlasmind.ingestion.schemas import IngestionResult
+from atlasmind.ingestion.exceptions import IngestionError
 
 
 logger = logging.getLogger(__name__)

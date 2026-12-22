@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock
 
-from nexusai.retrieval.reranker import BGEReranker
+from atlasmind.retrieval.reranker import BGEReranker
 
 
 def test_reranking_order():

@@ -1,6 +1,6 @@
-from nexusai.ingestion.chunker import DocumentChunker
+from atlasmind.ingestion.chunker import DocumentChunker
 
-from nexusai.ingestion.schemas import ExtractedPage
+from atlasmind.ingestion.schemas import ExtractedPage
 
 import pytest
 
@@ -41,7 +41,7 @@ def test_chunk_metadata():
     pages = [
         ExtractedPage(
             page_number=5,
-            text="NexusAI is a RAG system."
+            text="AtlasMind is a RAG system."
         )
     ]
 

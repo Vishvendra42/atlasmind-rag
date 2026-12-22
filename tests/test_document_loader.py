@@ -2,9 +2,9 @@ import fitz
 
 from docx import Document
 
-from nexusai.ingestion.document_loader import DocumentLoader
+from atlasmind.ingestion.document_loader import DocumentLoader
 
-from nexusai.ingestion.exceptions import (
+from atlasmind.ingestion.exceptions import (
     UnsupportedFileTypeError,
     EmptyDocumentError
 )
@@ -17,7 +17,7 @@ def test_load_txt(tmp_path):
     file = tmp_path / "sample.txt"
 
     file.write_text(
-        "NexusAI is an advanced RAG system.",
+        "AtlasMind is an advanced RAG system.",
         encoding="utf-8"
     )
 
@@ -29,7 +29,7 @@ def test_load_txt(tmp_path):
 
     assert len(result.pages) == 1
 
-    assert "NexusAI" in result.pages[0].text
+    assert "AtlasMind" in result.pages[0].text
 
 
 def test_load_pdf(tmp_path):
@@ -42,7 +42,7 @@ def test_load_pdf(tmp_path):
 
     page.insert_text(
         (50, 50),
-        "NexusAI PDF testing"
+        "AtlasMind PDF testing"
     )
 
     pdf.save(file)
@@ -57,7 +57,7 @@ def test_load_pdf(tmp_path):
 
     assert len(result.pages) == 1
 
-    assert "NexusAI" in result.pages[0].text
+    assert "AtlasMind" in result.pages[0].text
 
 
 def test_load_docx(tmp_path):
@@ -67,7 +67,7 @@ def test_load_docx(tmp_path):
     document = Document()
 
     document.add_paragraph(
-        "NexusAI DOCX testing"
+        "AtlasMind DOCX testing"
     )
 
     document.save(file)
@@ -78,7 +78,7 @@ def test_load_docx(tmp_path):
 
     assert result.file_type == "docx"
 
-    assert "NexusAI" in result.pages[0].text
+    assert "AtlasMind" in result.pages[0].text
 
 
 def test_unsupported_file(tmp_path):

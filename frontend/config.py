@@ -10,7 +10,7 @@ PROCESSED_DIR = DATA_DIR / "processed"
 RESULTS_DIR = (
     ROOT_DIR
     / "src"
-    / "nexusai"
+    / "atlasmind"
     / "evaluation"
     / "results"
 )

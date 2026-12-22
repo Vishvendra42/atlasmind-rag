@@ -9,12 +9,12 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
-from nexusai.ingestion.schemas import (
+from atlasmind.ingestion.schemas import (
     LoadedDocument,
     ExtractedPage
 )
 
-from nexusai.ingestion.exceptions import (
+from atlasmind.ingestion.exceptions import (
     DocumentExtractionError,
     EmptyDocumentError
 )
@@ -28,7 +28,7 @@ class URLLoader:
     MAX_CONTENT_SIZE = 5 * 1024 * 1024
 
     USER_AGENT = (
-        "Mozilla/5.0 (compatible; NexusAI/1.0; "
+        "Mozilla/5.0 (compatible; AtlasMind/1.0; "
         "+https://example.com)"
     )
 

@@ -2,10 +2,10 @@ import os
 import psycopg
 import sqlglot
 from sqlglot import exp
-from nexusai.agentic.llm import GeminiLLM
+from atlasmind.agentic.llm import GeminiLLM
 
 READONLY_DB_URL = os.getenv(
-    "DATABASE_URL", "postgresql://nexus_readonly:readonly_pass@localhost:5432/nexus_org"
+    "DATABASE_URL", "postgresql://atlasmind_readonly:readonly_pass@localhost:5432/atlasmind_org"
 )
 
 
